@@ -438,9 +438,13 @@ footer .mk b{color:var(--brass);margin-bottom:4px}
 
   /* the form opens WhatsApp, already written */
   var opts = document.querySelector('#m');
-  list.slice(0,6).forEach(function(a){
-    var o = document.createElement('option'); o.textContent = a; opts.appendChild(o);
+  /* rebuild the choices from this firm's corrected list, not the page default */
+  while (opts.options.length > 1) opts.remove(1);
+  var notSure = opts.options[0];
+  list.forEach(function(a){
+    var o = document.createElement('option'); o.textContent = a; opts.add(o);
   });
+  var ns = document.createElement('option'); ns.textContent = 'Not sure'; opts.add(ns);
   document.getElementById('cf').addEventListener('submit', function(e){
     e.preventDefault();
     var n = document.getElementById('n').value.trim();
