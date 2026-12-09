@@ -325,7 +325,7 @@ footer .mk b{color:var(--brass);margin-bottom:4px}
   /* Corrections given by the firm itself. Where a firm has told us a detail
      is wrong, their word is used instead of the directory, on the same link. */
   var CORRECTIONS = {
-    'benjamin a. ogunleye': { year: '1992' }
+    'benjamin a. ogunleye': { year: '1992', drop: ['notary'] }
   };
   function correctFor(name){
     var k = name.toLowerCase().replace(/&/g,'and').trim();
@@ -336,6 +336,12 @@ footer .mk b{color:var(--brass);margin-bottom:4px}
   }
   var FIX = correctFor(FIRM);
   if (FIX && FIX.year) YEAR = FIX.year;
+  if (FIX && FIX.drop) {
+    AREAS = AREAS.split(',').filter(function(a){
+      var l = a.toLowerCase();
+      return !FIX.drop.some(function(d){ return l.indexOf(d) > -1; });
+    }).join(',');
+  }
 
   var tel = PHONE.replace(/[^0-9+]/g, '');
   var pretty = (function(p){
