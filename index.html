@@ -202,7 +202,7 @@ footer .mk b{color:var(--brass);margin-bottom:4px}
 <div class="strip">
   <div class="wrap">
     <div><b id="s1">1</b><span>Legal Practitioners</span></div>
-    <div><b id="s2"></b><span>Practising Since</span></div>
+    <div><b id="s2"></b><span>Established</span></div>
     <div><b id="s3">Lagos</b><span>Head Office</span></div>
     <div><b id="s4">1</b><span>Direct Line to Counsel</span></div>
   </div>
@@ -322,6 +322,21 @@ footer .mk b{color:var(--brass);margin-bottom:4px}
   var LAWYERS = g('l', '');
   var YEAR  = g('y', '');
 
+  /* Corrections given by the firm itself. Where a firm has told us a detail
+     is wrong, their word is used instead of the directory, on the same link. */
+  var CORRECTIONS = {
+    'benjamin a. ogunleye': { year: '1992' }
+  };
+  function correctFor(name){
+    var k = name.toLowerCase().replace(/&/g,'and').trim();
+    for (var key in CORRECTIONS){
+      if (k.indexOf(key) > -1) return CORRECTIONS[key];
+    }
+    return null;
+  }
+  var FIX = correctFor(FIRM);
+  if (FIX && FIX.year) YEAR = FIX.year;
+
   var tel = PHONE.replace(/[^0-9+]/g, '');
   var pretty = (function(p){
     var d = p.replace(/\D/g,'');
@@ -370,7 +385,7 @@ footer .mk b{color:var(--brass);margin-bottom:4px}
   else { var s1 = document.getElementById('s1'); if (s1) s1.parentElement.style.display = 'none'; }
   if (YEAR) set('s2', YEAR);
   else { var s2 = document.getElementById('s2'); if (s2) s2.parentElement.style.display = 'none'; }
-  if (YEAR) set('fEst', 'Since ' + YEAR);
+  if (YEAR) set('fEst', YEAR);
   else { var fe = document.getElementById('fEst'); if (fe) fe.parentElement.style.display = 'none'; }
 
   /* one message, written for them */
